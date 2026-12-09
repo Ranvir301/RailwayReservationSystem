@@ -1,19 +1,15 @@
- 
+package common;
 import java.util.Scanner;
 
 public class InputHelper {
 
     private static Scanner sc = new Scanner(System.in);
-
-    // Read String input
     public static String readLine(String message) {
 
         System.out.print(message);
         return sc.nextLine();
     }
-
-    // Read Integer input
-    public static int readInt(String message) {
+public static int readInt(String message) {
 
         while (true) {
 
@@ -30,8 +26,6 @@ public class InputHelper {
             }
         }
     }
-
-    // Read Double input
     public static double readDouble(String message) {
 
         while (true) {
@@ -50,7 +44,7 @@ public class InputHelper {
         }
     }
 
-    // Read Integer within a given range
+    
     public static int readIntInRange(
             String message, int min, int max) {
 
