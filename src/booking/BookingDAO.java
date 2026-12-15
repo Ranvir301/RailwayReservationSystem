@@ -7,7 +7,7 @@ import java.sql.*;
 
 public class BookingDAO {
 
-    // Create a new ticket
+    
     public boolean create(int user, int train, int passenger,
                           java.sql.Date date, String pnr) {
 
@@ -78,7 +78,7 @@ public class BookingDAO {
     }
 
 
-    // Cancel ticket and its active food orders
+    // Cancel ticket 
     public boolean cancel(String pnr, int user) {
 
         try (Connection c = DBConnection.getConnection()) {
@@ -110,7 +110,7 @@ public class BookingDAO {
                     }
                 }
 
-                // Restore stock for active food orders
+                // Restore stock 
                 String foodQuery = "SELECT food_item_id, quantity " +
                                    "FROM food_orders " +
                                    "WHERE pnr=? AND status='ACTIVE' FOR UPDATE";
@@ -183,12 +183,13 @@ public class BookingDAO {
     }
 
 
-    // SQL query used for displaying ticket details
+  
     private String ticketQuery() {
 
         return "SELECT b.pnr, b.user_id, b.train_id, b.passenger_id, " +
             "b.journey_date, b.seat_number, b.fare, b.status, " +
             "p.name, t.train_name, t.source, t.destination, " +
+            "t.departure_time, t.arrival_time, " +
             "COALESCE(f.food_total, 0) AS food_total " +
 
             "FROM bookings b " +
@@ -201,8 +202,6 @@ public class BookingDAO {
             ") f ON b.pnr=f.pnr ";
     }
 
-
-    // Convert database result into a Ticket object
     private Ticket makeTicket(ResultSet r) throws SQLException {
 
         BigDecimal fare = r.getBigDecimal("fare");
@@ -221,12 +220,12 @@ public class BookingDAO {
             r.getDate("journey_date"),
             r.getInt("seat_number"),
             fare,
-            food
+            food,
+            r.getTime("departure_time"),
+            r.getTime("arrival_time")
         );
     }
 
-
-    // Display one ticket after booking
     public void displayTicket(int user, String pnr) {
 
         String q = ticketQuery() + "WHERE b.user_id=? AND b.pnr=?";
@@ -252,8 +251,6 @@ public class BookingDAO {
         }
     }
 
-
-    // Display booking history using the same ticket format
     public void history(int user) {
 
         String q = ticketQuery() +

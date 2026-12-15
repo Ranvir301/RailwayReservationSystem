@@ -1,7 +1,9 @@
+
 package booking;
 
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.sql.Time;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -12,13 +14,15 @@ public class Ticket {
     private String passengerName, trainName, source, destination;
     private int userId, trainId, passengerId, seat;
     private Date journeyDate;
+    private Time departureTime, arrivalTime;
     private BigDecimal fare, foodCharges;
 
     public Ticket(String pnr, String status, String passengerName,
             String trainName, String source, String destination,
             int userId, int trainId, int passengerId,
             Date journeyDate, int seat,
-            BigDecimal fare, BigDecimal foodCharges) {
+            BigDecimal fare, BigDecimal foodCharges,
+            Time departureTime, Time arrivalTime) {
 
         this.pnr = pnr;
         this.status = status;
@@ -33,6 +37,8 @@ public class Ticket {
         this.seat = seat;
         this.fare = fare;
         this.foodCharges = foodCharges;
+        this.departureTime = departureTime;
+        this.arrivalTime = arrivalTime;
     }
 
     public String getPnr() {
@@ -80,6 +86,7 @@ public class Ticket {
         String date = journeyDate.toLocalDate().format(
                 DateTimeFormatter.ofPattern("dd-MM-yyyy")
         );
+
         System.out.println("###############################");
         System.out.println("PNR: " + pnr);
         System.out.println();
@@ -91,6 +98,11 @@ public class Ticket {
         System.out.println();
         System.out.println("Journey date: " + date);
         System.out.println();
+
+        System.out.println("Departure time: " + departureTime);
+        System.out.println("Arrival time:   " + arrivalTime);
+        System.out.println();
+
         System.out.println("Seat: " + seat);
         System.out.println();
 
@@ -106,8 +118,8 @@ public class Ticket {
         } else {
             System.out.println("Booking " + status + "!");
         }
-         System.out.println("###############################");
 
+        System.out.println("###############################");
         System.out.println();
     }
 }
