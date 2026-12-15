@@ -7,7 +7,11 @@ public class BookingTask implements Runnable {
     private final Passenger passenger;
     private final java.sql.Date date;
 
-    public BookingTask(BookingService s, int u, int t, Passenger p, java.sql.Date d) {
+    private String pnr;
+
+    public BookingTask(BookingService s, int u, int t,
+                       Passenger p, java.sql.Date d) {
+
         service = s;
         userId = u;
         trainId = t;
@@ -15,7 +19,12 @@ public class BookingTask implements Runnable {
         date = d;
     }
 
+    @Override
     public void run() {
-        service.book(userId, trainId, passenger, date);
+        pnr = service.book(userId, trainId, passenger, date);
+    }
+
+    public String getPnr() {
+        return pnr;
     }
 }

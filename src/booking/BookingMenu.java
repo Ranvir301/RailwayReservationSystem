@@ -1,4 +1,6 @@
+
 package booking;
+
 import common.InputHelper;
 import common.SessionManager;
 import java.sql.Date;
@@ -126,7 +128,6 @@ public class BookingMenu {
                 return;
             }
 
-            
             if (passenger == null ||
                 !UserValidator.validPhone(passenger.getPhone())) {
 
@@ -136,7 +137,6 @@ public class BookingMenu {
                 return;
             }
 
-            
             Date date = null;
 
             while (date == null) {
@@ -147,13 +147,30 @@ public class BookingMenu {
                 date = JourneyDateService.parse(dateInput);
             }
 
-            // receive PNR
-            String pnr = s.book(
+        
+            BookingTask task = new BookingTask(
+                s,
                 SessionManager.getUserId(),
                 train,
                 passenger,
                 date
             );
+
+            
+            Thread t = new Thread(task);
+            t.start();
+
+            
+            try {
+                t.join();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                System.out.println("Booking interrupted.");
+                return;
+            }
+
+            
+            String pnr = task.getPnr();
 
             if (pnr != null) {
 
@@ -173,8 +190,10 @@ public class BookingMenu {
                     );
                 }
 
-                // Display ticket 
+                
                 s.displayTicket(SessionManager.getUserId(), pnr);
+            } else {
+                System.out.println("Ticket booking failed.");
             }
 
         } else if (c == 2) {
